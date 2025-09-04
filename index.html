@@ -1,0 +1,2503 @@
+<!DOCTYPE html>
+<!-- saved from url=(0140)https://bm2de88fej1771p1.canva-hosted-embed.com/codelet/AAEAEGJtMmRlODhmZWoxNzcxcDEAAAAAAZkXL0SF9OykJliOqisu6NkChAjt7_iG6pv4sMLxH9QqhxV5n8g/ -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prontuário Eletrônico de Enfermagem - Sistema Educacional</title>
+    <script src="./saved_resource"></script>
+    <script src="./jspdf.umd.min.js.download"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .tab-button.active { background-color: #059669; color: white; }
+        .campo-editavel {
+            border: 2px dashed #d1d5db;
+            background-color: #f9fafb;
+            transition: all 0.3s ease;
+        }
+        .campo-editavel:focus {
+            border-color: #059669;
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+        }
+        .campo-preenchido {
+            border: 1px solid #10b981;
+            background-color: #ecfdf5;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .tabela-sinais {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        .tabela-sinais th, .tabela-sinais td {
+            border: 1px solid #d1d5db;
+            padding: 8px;
+            text-align: center;
+        }
+        .tabela-sinais th {
+            background-color: #f3f4f6;
+            font-weight: 600;
+        }
+        @media print {
+            .no-print { display: none; }
+            .tab-content { display: block !important; }
+            body { font-size: 12px; }
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.bottom-16{bottom:4rem}.bottom-6{bottom:1.5rem}.right-0{right:0px}.right-6{right:1.5rem}.mx-4{margin-left:1rem;margin-right:1rem}.mx-auto{margin-left:auto;margin-right:auto}.my-2{margin-top:0.5rem;margin-bottom:0.5rem}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.ml-1{margin-left:0.25rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.ml-2{margin-left:0.5rem}.ml-3{margin-left:0.75rem}.mr-2{margin-right:0.5rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-20{height:5rem}.h-24{height:6rem}.h-32{height:8rem}.max-h-\[80vh\]{max-height:80vh}.min-h-screen{min-height:100vh}.w-full{width:100%}.min-w-48{min-width:12rem}.max-w-4xl{max-width:56rem}.max-w-7xl{max-width:80rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-x-1 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.25rem * var(--tw-space-x-reverse));margin-left:calc(0.25rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-2 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.5rem * var(--tw-space-x-reverse));margin-left:calc(0.5rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-3 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.75rem * var(--tw-space-x-reverse));margin-left:calc(0.75rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-t-lg{border-top-left-radius:0.5rem;border-top-right-radius:0.5rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(52 211 153 / var(--tw-border-opacity, 1))}.border-gray-200{--tw-border-opacity:1;border-color:rgb(229 231 235 / var(--tw-border-opacity, 1))}.bg-gray-50{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-emerald-700{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.bg-gray-100{--tw-bg-opacity:1;background-color:rgb(243 244 246 / var(--tw-bg-opacity, 1))}.bg-green-600{--tw-bg-opacity:1;background-color:rgb(22 163 74 / var(--tw-bg-opacity, 1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-yellow-600{--tw-bg-opacity:1;background-color:rgb(202 138 4 / var(--tw-bg-opacity, 1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.bg-green-100{--tw-bg-opacity:1;background-color:rgb(220 252 231 / var(--tw-bg-opacity, 1))}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226 / var(--tw-bg-opacity, 1))}.bg-yellow-100{--tw-bg-opacity:1;background-color:rgb(254 249 195 / var(--tw-bg-opacity, 1))}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-1{padding:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pt-6{padding-top:1.5rem}.text-left{text-align:left}.text-right{text-align:right}.text-2xl{font-size:1.5rem;line-height:2rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175 / var(--tw-text-opacity, 1))}.text-emerald-100{--tw-text-opacity:1;color:rgb(209 250 229 / var(--tw-text-opacity, 1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208 / var(--tw-text-opacity, 1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99 / var(--tw-text-opacity, 1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81 / var(--tw-text-opacity, 1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.text-green-800{--tw-text-opacity:1;color:rgb(22 101 52 / var(--tw-text-opacity, 1))}.text-red-800{--tw-text-opacity:1;color:rgb(153 27 27 / var(--tw-text-opacity, 1))}.text-yellow-800{--tw-text-opacity:1;color:rgb(133 77 14 / var(--tw-text-opacity, 1))}.placeholder-emerald-200::placeholder{--tw-placeholder-opacity:1;color:rgb(167 243 208 / var(--tw-placeholder-opacity, 1))}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:bg-blue-50:hover{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-gray-50:hover{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.hover\:bg-green-50:hover{--tw-bg-opacity:1;background-color:rgb(240 253 244 / var(--tw-bg-opacity, 1))}.hover\:bg-red-50:hover{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.hover\:bg-yellow-50:hover{--tw-bg-opacity:1;background-color:rgb(254 252 232 / var(--tw-bg-opacity, 1))}.hover\:text-gray-700:hover{--tw-text-opacity:1;color:rgb(55 65 81 / var(--tw-text-opacity, 1))}.hover\:text-red-800:hover{--tw-text-opacity:1;color:rgb(153 27 27 / var(--tw-text-opacity, 1))}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}</style></head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-emerald-600 text-white p-4 shadow-lg no-print">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-center mb-2">
+                <div>
+                    <h1 class="text-2xl font-bold">🏥 Prontuário Eletrônico de Enfermagem</h1>
+                    <p class="text-emerald-100">Sistema Educacional</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-sm">Estudante: <input type="text" id="nomeEstudante" placeholder="Seu nome" class="bg-emerald-500 border-emerald-400 text-white placeholder-emerald-200 rounded px-2 py-1 text-sm"></p>
+                    <p class="text-xs text-emerald-200">Data: <span id="dataAtual">03/09/2025</span></p>
+                </div>
+            </div>
+           
+            <!-- Informações do Paciente no Header -->
+            <div id="headerPaciente" class="bg-emerald-700 rounded-lg p-3 mt-2">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-2 text-sm">
+                    <div>
+                        <span class="font-medium">Paciente:</span>
+                        <span id="headerNome" class="ml-1">Não informado</span>
+                    </div>
+                    <div>
+                        <span class="font-medium">Nascimento:</span>
+                        <span id="headerNascimento" class="ml-1">--/--/----</span>
+                    </div>
+                    <div>
+                        <span class="font-medium">Nome da Mãe:</span>
+                        <span id="headerMae" class="ml-1">Não informado</span>
+                    </div>
+                    <div>
+                        <span class="font-medium">Leito:</span>
+                        <span id="headerLeito" class="ml-1">--</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-white shadow-sm border-b no-print">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex space-x-1 overflow-x-auto">
+                <button class="tab-button px-4 py-3 text-sm font-medium rounded-t-lg whitespace-nowrap" onclick="showTab(&#39;identificacao&#39;)">
+                    📋 Identificação
+                </button>
+                <button class="tab-button px-4 py-3 text-sm font-medium rounded-t-lg whitespace-nowrap" onclick="showTab(&#39;anamnese&#39;)">
+                    🩺 Anamnese
+                </button>
+                <button class="tab-button px-4 py-3 text-sm font-medium rounded-t-lg whitespace-nowrap" onclick="showTab(&#39;diagnostico&#39;)">
+                    🩺 Diagnóstico
+                </button>
+                <button class="tab-button px-4 py-3 text-sm font-medium rounded-t-lg whitespace-nowrap" onclick="showTab(&#39;sinais&#39;)">
+                    📊 Sinais Vitais
+                </button>
+                <button class="tab-button px-4 py-3 text-sm font-medium rounded-t-lg whitespace-nowrap" onclick="showTab(&#39;evolucao&#39;)">
+                    📝 Relatório de Enfermagem
+                </button>
+                <button class="tab-button px-4 py-3 text-sm font-medium rounded-t-lg whitespace-nowrap active" onclick="showTab(&#39;prescricao&#39;)">
+                    💊 Prescrição
+                </button>
+                <button class="tab-button px-4 py-3 text-sm font-medium rounded-t-lg whitespace-nowrap" onclick="showTab(&#39;exames&#39;)">
+                    🔬 Exames
+                </button>
+                <button class="tab-button px-4 py-3 text-sm font-medium rounded-t-lg whitespace-nowrap" onclick="showTab(&#39;sbar&#39;)">
+                    📋 SBAR
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto p-4">
+        <!-- Aba Identificação -->
+        <div id="identificacao" class="tab-content">
+            <div class="bg-white rounded-lg shadow-sm p-6">
+                <h2 class="text-xl font-semibold text-gray-800 mb-6 flex items-center">
+                    📋 Identificação do Paciente
+                </h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nome Completo *</label>
+                            <input type="text" id="nomeCompleto" class="campo-editavel w-full p-3 rounded-lg" placeholder="Digite o nome completo do paciente">
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Data de Nascimento *</label>
+                                <input type="date" id="dataNascimento" class="campo-editavel w-full p-3 rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Idade</label>
+                                <input type="text" id="idade" class="bg-gray-100 w-full p-3 rounded-lg" readonly="" placeholder="Calculada automaticamente">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nome da Mãe *</label>
+                            <input type="text" id="nomeMae" class="campo-editavel w-full p-3 rounded-lg" placeholder="Nome completo da mãe">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Sexo *</label>
+                                <select id="sexo" class="campo-editavel w-full p-3 rounded-lg" onchange="toggleOutroSexo()">
+                                    <option value="">Selecione</option>
+                                    <option value="M">Masculino</option>
+                                    <option value="F">Feminino</option>
+                                    <option value="Outros">Outros</option>
+                                </select>
+                                <input type="text" id="outroSexo" class="campo-editavel w-full p-3 rounded-lg mt-2" placeholder="Especifique" style="display: none;">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Estado Civil</label>
+                                <select id="estadoCivil" class="campo-editavel w-full p-3 rounded-lg">
+                                    <option value="">Selecione</option>
+                                    <option value="Solteiro(a)">Solteiro(a)</option>
+                                    <option value="Casado(a)">Casado(a)</option>
+                                    <option value="Divorciado(a)">Divorciado(a)</option>
+                                    <option value="Viúvo(a)">Viúvo(a)</option>
+                                    <option value="União Estável">União Estável</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">CPF</label>
+                                <input type="text" id="cpf" class="campo-editavel w-full p-3 rounded-lg" placeholder="000.000.000-00">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">RG</label>
+                                <input type="text" id="rg" class="campo-editavel w-full p-3 rounded-lg" placeholder="00.000.000-0">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Endereço</label>
+                            <input type="text" id="endereco" class="campo-editavel w-full p-3 rounded-lg" placeholder="Rua, número, bairro">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Telefone</label>
+                                <input type="tel" id="telefone" class="campo-editavel w-full p-3 rounded-lg" placeholder="(00) 00000-0000">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Convênio</label>
+                                <select id="convenio" class="campo-editavel w-full p-3 rounded-lg" onchange="toggleOutroConvenio()">
+                                    <option value="">Selecione</option>
+                                    <option value="SUS">SUS</option>
+                                    <option value="Unimed">Unimed</option>
+                                    <option value="Bradesco Saúde">Bradesco Saúde</option>
+                                    <option value="Amil">Amil</option>
+                                    <option value="SulAmérica">SulAmérica</option>
+                                    <option value="NotreDame Intermédica">NotreDame Intermédica</option>
+                                    <option value="Hapvida">Hapvida</option>
+                                    <option value="Particular">Particular</option>
+                                    <option value="Outros">Outros</option>
+                                </select>
+                                <input type="text" id="outroConvenio" class="campo-editavel w-full p-3 rounded-lg mt-2" placeholder="Especifique o convênio" style="display: none;">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Leito *</label>
+                                <input type="text" id="leito" class="campo-editavel w-full p-3 rounded-lg" placeholder="Ex: 101A">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Data de Internação</label>
+                                <input type="date" id="dataInternacao" class="campo-editavel w-full p-3 rounded-lg">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Aba Anamnese -->
+        <div id="anamnese" class="tab-content">
+            <div class="bg-white rounded-lg shadow-sm p-6">
+                <h2 class="text-xl font-semibold text-gray-800 mb-6 flex items-center">
+                    🩺 Anamnese e Histórico
+                </h2>
+                
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Queixa Principal</label>
+                        <textarea id="queixaPrincipal" class="campo-editavel w-full p-3 rounded-lg h-24" placeholder="Descreva a queixa principal do paciente..."></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">História da Doença Atual (HDA)</label>
+                        <textarea id="hda" class="campo-editavel w-full p-3 rounded-lg h-32" placeholder="Descreva a história da doença atual..."></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">História Patológica Pregressa</label>
+                        <textarea id="hpp" class="campo-editavel w-full p-3 rounded-lg h-24" placeholder="Doenças anteriores, cirurgias, internações..."></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Alergias</label>
+                            <textarea id="alergias" class="campo-editavel w-full p-3 rounded-lg h-20" placeholder="Medicamentos, alimentos, outros..."></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Medicações em Uso</label>
+                            <textarea id="medicacoes" class="campo-editavel w-full p-3 rounded-lg h-20" placeholder="Medicamentos atuais e dosagens..."></textarea>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">História Familiar</label>
+                        <textarea id="historiaFamiliar" class="campo-editavel w-full p-3 rounded-lg h-20" placeholder="Doenças na família, fatores hereditários..."></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Hábitos de Vida</label>
+                        <textarea id="habitos" class="campo-editavel w-full p-3 rounded-lg h-20" placeholder="Tabagismo, etilismo, atividade física, alimentação..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Seção SOAP -->
+                <div class="mt-8 border-t pt-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800 flex items-center">
+                                📋 Evolução SOAP
+                            </h3>
+                            <p class="text-sm text-gray-600 mt-1">Metodologia estruturada para registro de evolução de enfermagem</p>
+                        </div>
+                        <button onclick="adicionarSOAP()" class="bg-emerald-600 text-white px-4 py-2 rounded-lg hover:bg-emerald-700 transition-colors">
+                            ➕ Nova Evolução SOAP
+                        </button>
+                    </div>
+
+                    <!-- Explicação da Metodologia SOAP -->
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+                        <h4 class="font-semibold text-blue-800 mb-3">📚 Metodologia SOAP</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                            <div class="space-y-3">
+                                <div class="flex items-start space-x-2">
+                                    <span class="bg-blue-600 text-white px-2 py-1 rounded text-xs font-bold">S</span>
+                                    <div>
+                                        <strong>Subjetivo:</strong> Informações relatadas pelo paciente ou familiares. Inclui sintomas, queixas, percepções, dores, sensações, emoções.
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-2">
+                                    <span class="bg-green-600 text-white px-2 py-1 rounded text-xs font-bold">O</span>
+                                    <div>
+                                        <strong>Objetivo:</strong> Observações do profissional, sinais vitais, exames físicos e laboratoriais. Tudo que é mensurável ou observável.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex items-start space-x-2">
+                                    <span class="bg-yellow-600 text-white px-2 py-1 rounded text-xs font-bold">A</span>
+                                    <div>
+                                        <strong>Avaliação:</strong> Interpretação do enfermeiro sobre o estado do paciente, evolução do quadro, resposta a intervenções.
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-2">
+                                    <span class="bg-red-600 text-white px-2 py-1 rounded text-xs font-bold">P</span>
+                                    <div>
+                                        <strong>Plano:</strong> Condutas de enfermagem: intervenções, encaminhamentos, monitoramento, orientações.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Exemplo SOAP -->
+                    <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-6">
+                        <h4 class="font-semibold text-gray-800 mb-3">💡 Exemplo de Registro SOAP</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                            <div class="space-y-2">
+                                <div class="flex items-start space-x-2">
+                                    <span class="bg-blue-600 text-white px-2 py-1 rounded text-xs font-bold">S</span>
+                                    <div>"Paciente refere cefaleia intensa, acompanhada de náuseas. Relata não ter se alimentado desde o almoço."</div>
+                                </div>
+                                <div class="flex items-start space-x-2">
+                                    <span class="bg-green-600 text-white px-2 py-1 rounded text-xs font-bold">O</span>
+                                    <div>PA: 140x90 mmHg, FC: 88 bpm, FR: 18 irpm, Temp: 36,7°C. Pupilas isocóricas e fotorreativas. Paciente em decúbito dorsal, consciente e orientado, fácies de dor.</div>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex items-start space-x-2">
+                                    <span class="bg-yellow-600 text-white px-2 py-1 rounded text-xs font-bold">A</span>
+                                    <div>Cefaleia associada à elevação pressórica, sem sinais neurológicos de alerta.</div>
+                                </div>
+                                <div class="flex items-start space-x-2">
+                                    <span class="bg-red-600 text-white px-2 py-1 rounded text-xs font-bold">P</span>
+                                    <div>Monitorar sinais vitais a cada 2h, manter repouso em ambiente calmo, ofertar dieta leve quando tolerado, administrar antihipertensivo conforme prescrição médica, observar resposta ao tratamento.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lista de Evoluções SOAP -->
+                    <div id="listaSOAP" class="space-y-4">
+                        <!-- Evoluções SOAP serão adicionadas aqui -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aba Diagnóstico -->
+        <div id="diagnostico" class="tab-content">
+            <div class="bg-white rounded-lg shadow-sm p-6">
+                <h2 class="text-xl font-semibold text-gray-800 mb-6 flex items-center">
+                    🩺 Diagnóstico e Plano Terapêutico
+                </h2>
+                
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Hipóteses Diagnósticas</label>
+                        <textarea id="hipotesesDiagnosticas" class="campo-editavel w-full p-3 rounded-lg h-32" placeholder="Descreva as principais hipóteses diagnósticas..."></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">CID-10 Principal</label>
+                            <input type="text" id="cidPrincipal" class="campo-editavel w-full p-3 rounded-lg" placeholder="Ex: I50.0">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Descrição do Diagnóstico Principal</label>
+                            <input type="text" id="descricaoPrincipal" class="campo-editavel w-full p-3 rounded-lg" placeholder="Descrição do diagnóstico">
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <label class="block text-sm font-medium text-gray-700">Diagnósticos Secundários</label>
+                            <button onclick="adicionarDiagnosticoSecundario()" class="bg-emerald-600 text-white px-3 py-1 rounded text-sm hover:bg-emerald-700">
+                                ➕ Adicionar
+                            </button>
+                        </div>
+                        <div id="diagnosticosSecundarios" class="space-y-3">
+                            <!-- Diagnósticos secundários serão adicionados aqui -->
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Plano Terapêutico</label>
+                        <textarea id="planoTerapeutico" class="campo-editavel w-full p-3 rounded-lg h-32" placeholder="Descreva o plano terapêutico e condutas..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aba Sinais Vitais -->
+        <div id="sinais" class="tab-content">
+            <div class="bg-white rounded-lg shadow-sm p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 flex items-center">
+                        📊 Controle de Sinais Vitais
+                    </h2>
+                    <button onclick="adicionarSinalVital()" class="bg-emerald-600 text-white px-4 py-2 rounded-lg hover:bg-emerald-700 transition-colors">
+                        ➕ Adicionar Registro
+                    </button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="tabela-sinais w-full">
+                        <thead>
+                            <tr>
+                                <th>Data/Hora</th>
+                                <th>PA (mmHg)</th>
+                                <th>FC (bpm)</th>
+                                <th>FR (irpm)</th>
+                                <th>Temp (°C)</th>
+                                <th>SpO2 (%)</th>
+                                <th>Glicemia (mg/dL)</th>
+                                <th>Dor (0-10)</th>
+                                <th>Observações</th>
+                                <th class="no-print">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaSinaisVitais">
+                            <!-- Registros serão adicionados aqui -->
+                        <tr>
+                <td>04/09/2025 21:03</td>
+                <td>1</td>
+                <td>1</td>
+                <td>1</td>
+                <td>1</td>
+                <td>1</td>
+                <td>1</td>
+                <td>1</td>
+                <td>asas</td>
+                <td class="no-print">
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-red-600 hover:text-red-800">🗑️</button>
+                </td>
+            </tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aba Evolução -->
+        <div id="evolucao" class="tab-content">
+            <div class="bg-white rounded-lg shadow-sm p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 flex items-center">
+                        📝 Relatório de Enfermagem
+                    </h2>
+                    <button onclick="adicionarEvolucao()" class="bg-emerald-600 text-white px-4 py-2 rounded-lg hover:bg-emerald-700 transition-colors">
+                        ➕ Novo Relatório
+                    </button>
+                </div>
+
+                <div id="listaEvolucoes" class="space-y-4">
+                    <!-- Evoluções serão adicionadas aqui -->
+                <div class="border rounded-lg p-4 bg-gray-50">
+                <div class="flex justify-between items-start mb-3">
+                    <div class="text-sm text-gray-600 flex-1">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                            <div><strong>Data/Hora:</strong> <span class="text-red-600">03/09/2025, 21:06:30</span></div>
+                            <div><strong>Turno:</strong> <span class="text-red-600">Noturno</span></div>
+                            <div>
+                                <strong>Profissional:</strong> 
+                                <input type="text" class="ml-1 p-1 border rounded text-sm" placeholder="Nome do profissional" style="width: 150px;">
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-red-600 hover:text-red-800 no-print ml-2">🗑️</button>
+                </div>
+                <textarea class="w-full p-3 border rounded-lg h-24 text-red-600" placeholder="Descreva o relatório de enfermagem..."></textarea>
+            </div></div>
+            </div>
+        </div>
+
+        <!-- Aba Prescrição -->
+        <div id="prescricao" class="tab-content active">
+            <div class="bg-white rounded-lg shadow-sm p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 flex items-center">
+                        💊 Prescrições
+                    </h2>
+                    <div class="space-x-2">
+                        <button onclick="adicionarPrescricaoEnfermagem()" class="bg-emerald-600 text-white px-4 py-2 rounded-lg hover:bg-emerald-700 transition-colors">
+                            ➕ Prescrição de Enfermagem
+                        </button>
+                        <button onclick="adicionarPrescricaoMedica()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                            ➕ Prescrição Médica
+                        </button>
+                    </div>
+                </div>
+
+                <div id="listaPrescricoes" class="space-y-3">
+                    <!-- Prescrições serão adicionadas aqui -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Aba Exames -->
+        <div id="exames" class="tab-content">
+            <div class="bg-white rounded-lg shadow-sm p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 flex items-center">
+                        🔬 Exames e Resultados
+                    </h2>
+                    <button onclick="adicionarExame()" class="bg-emerald-600 text-white px-4 py-2 rounded-lg hover:bg-emerald-700 transition-colors">
+                        ➕ Adicionar Exame
+                    </button>
+                </div>
+
+                <div id="listaExames" class="space-y-4">
+                    <!-- Exames serão adicionados aqui -->
+                <div class="border rounded-lg p-4 bg-gray-50">
+                <div class="flex justify-between items-start mb-3">
+                    <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Tipo de Exame</label>
+                            <select class="w-full p-2 border rounded">
+                                <option value="">Selecione o tipo</option>
+                                <option value="Hemograma">Hemograma</option>
+                                <option value="Glicemia">Glicemia</option>
+                                <option value="Ureia e Creatinina">Ureia e Creatinina</option>
+                                <option value="Eletrólitos">Eletrólitos (Na, K, Cl)</option>
+                                <option value="Gasometria">Gasometria Arterial</option>
+                                <option value="Coagulograma">Coagulograma</option>
+                                <option value="Enzimas Cardíacas">Enzimas Cardíacas</option>
+                                <option value="Raio-X Tórax">Raio-X de Tórax</option>
+                                <option value="Raio-X Abdome">Raio-X de Abdome</option>
+                                <option value="Tomografia">Tomografia Computadorizada</option>
+                                <option value="Ressonância">Ressonância Magnética</option>
+                                <option value="Ultrassom">Ultrassom</option>
+                                <option value="Ecocardiograma">Ecocardiograma</option>
+                                <option value="Eletrocardiograma">Eletrocardiograma (ECG)</option>
+                                <option value="Urina Tipo I">Urina Tipo I</option>
+                                <option value="Urocultura">Urocultura</option>
+                                <option value="Hemocultura">Hemocultura</option>
+                                <option value="Outros">Outros</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Data</label>
+                            <input type="date" class="w-full p-2 border rounded" value="2025-09-04">
+                        </div>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-red-600 hover:text-red-800 ml-3 no-print">🗑️</button>
+                </div>
+                <div class="mb-2">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Especificação (se outros)</label>
+                    <input type="text" class="w-full p-2 border rounded" placeholder="Especifique o exame se selecionou &#39;Outros&#39;">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Resultado/Observações</label>
+                    <textarea class="w-full p-3 border rounded-lg h-20" placeholder="Resultado do exame ou observações..."></textarea>
+                </div>
+            </div></div>
+            </div>
+        </div>
+
+
+
+        <!-- Aba SBAR -->
+        <div id="sbar" class="tab-content">
+            <div class="bg-white rounded-lg shadow-sm p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 flex items-center">
+                        📋 SBAR - Passagem de Plantão
+                    </h2>
+                    <button onclick="adicionarSBAR()" class="bg-emerald-600 text-white px-4 py-2 rounded-lg hover:bg-emerald-700 transition-colors">
+                        ➕ Nova Passagem
+                    </button>
+                </div>
+
+                <div id="listaSBAR" class="space-y-4">
+                    <!-- Registros SBAR serão adicionados aqui -->
+                <div class="border rounded-lg p-4 bg-gray-50">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="text-sm text-gray-600 flex-1">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                            <div><strong>Data/Hora:</strong> <span class="text-red-600">03/09/2025, 21:06:56</span></div>
+                            <div><strong>Turno:</strong> <span class="text-red-600">Noturno</span></div>
+                            <div>
+                                <strong>Profissional:</strong> 
+                                <input type="text" class="ml-1 p-1 border rounded text-sm" placeholder="Nome do profissional" style="width: 150px;">
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-red-600 hover:text-red-800 no-print ml-2">🗑️</button>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs mr-2">S</span>
+                            Situação
+                        </label>
+                        <textarea class="w-full p-3 border rounded-lg h-20 text-red-600" placeholder="Descreva a situação atual do paciente..."></textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs mr-2">B</span>
+                            Background (Histórico)
+                        </label>
+                        <textarea class="w-full p-3 border rounded-lg h-20 text-red-600" placeholder="Histórico relevante e contexto..."></textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-xs mr-2">A</span>
+                            Assessment (Avaliação)
+                        </label>
+                        <textarea class="w-full p-3 border rounded-lg h-20 text-red-600" placeholder="Sua avaliação da situação..."></textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-xs mr-2">R</span>
+                            Recommendation (Recomendação)
+                        </label>
+                        <textarea class="w-full p-3 border rounded-lg h-20 text-red-600" placeholder="Suas recomendações e ações necessárias..."></textarea>
+                    </div>
+                </div>
+            </div></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Menu de Ações -->
+    <div class="fixed bottom-6 right-6 no-print">
+        <div class="relative">
+            <!-- Botão Principal -->
+            <button id="menuAcoes" onclick="toggleMenuAcoes()" class="bg-emerald-600 text-white p-4 rounded-full shadow-lg hover:bg-emerald-700 transition-colors">
+                ⚙️ Menu
+            </button>
+            
+            <!-- Submenu -->
+            <div id="submenuAcoes" class="absolute bottom-16 right-0 bg-white rounded-lg shadow-xl border p-2 space-y-2 min-w-48 hidden">
+                <button onclick="salvarProntuario()" class="w-full text-left px-4 py-2 text-gray-700 hover:bg-blue-50 rounded flex items-center space-x-2">
+                    <span>💾</span><span>Salvar Prontuário</span>
+                </button>
+                <button onclick="abrirMeusProntuarios()" class="w-full text-left px-4 py-2 text-gray-700 hover:bg-green-50 rounded flex items-center space-x-2">
+                    <span>📁</span><span>Meus Prontuários</span>
+                </button>
+                <hr class="my-2">
+                <button onclick="gerarPDF()" class="w-full text-left px-4 py-2 text-gray-700 hover:bg-red-50 rounded flex items-center space-x-2">
+                    <span>📄</span><span>Gerar PDF</span>
+                </button>
+                <button onclick="novoProntuario()" class="w-full text-left px-4 py-2 text-gray-700 hover:bg-yellow-50 rounded flex items-center space-x-2">
+                    <span>🆕</span><span>Novo Prontuário</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Meus Prontuários -->
+    <div id="modalProntuarios" class="modal">
+        <div class="bg-white rounded-lg p-6 w-full max-w-4xl mx-4 max-h-[80vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-semibold">📁 Meus Prontuários</h3>
+                <button onclick="fecharModal(&#39;modalProntuarios&#39;)" class="text-gray-500 hover:text-gray-700">✕</button>
+            </div>
+            <div id="listaProntuariosSalvos" class="space-y-3">
+                <!-- Lista de prontuários será carregada aqui -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Sinais Vitais -->
+    <div id="modalSinais" class="modal">
+        <div class="bg-white rounded-lg p-6 w-full max-w-md mx-4">
+            <h3 class="text-lg font-semibold mb-4">Registrar Sinais Vitais</h3>
+            <div class="space-y-3">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Data</label>
+                        <input type="date" id="dataSinal" class="w-full p-2 border rounded">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Hora</label>
+                        <input type="time" id="horaSinal" class="w-full p-2 border rounded">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">PA (mmHg)</label>
+                        <input type="text" id="pressao" placeholder="120/80" class="w-full p-2 border rounded">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">FC (bpm)</label>
+                        <input type="number" id="frequenciaCardiaca" placeholder="72" class="w-full p-2 border rounded">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">FR (irpm)</label>
+                        <input type="number" id="frequenciaRespiratoria" placeholder="16" class="w-full p-2 border rounded">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Temp (°C)</label>
+                        <input type="number" step="0.1" id="temperatura" placeholder="36.5" class="w-full p-2 border rounded">
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">SpO2 (%)</label>
+                        <input type="number" id="saturacao" placeholder="98" class="w-full p-2 border rounded">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Glicemia (mg/dL)</label>
+                        <input type="number" id="glicemia" placeholder="90" class="w-full p-2 border rounded">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Dor (0-10)</label>
+                        <input type="number" min="0" max="10" id="dor" placeholder="0" class="w-full p-2 border rounded">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Observações</label>
+                    <textarea id="observacoesSinal" class="w-full p-2 border rounded h-20" placeholder="Observações sobre os sinais vitais..."></textarea>
+                </div>
+            </div>
+            <div class="flex justify-end space-x-3 mt-6">
+                <button onclick="fecharModal(&#39;modalSinais&#39;)" class="px-4 py-2 text-gray-600 border rounded hover:bg-gray-50">Cancelar</button>
+                <button onclick="salvarSinalVital()" class="px-4 py-2 bg-emerald-600 text-white rounded hover:bg-emerald-700">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            // Definir data atual
+            document.getElementById('dataAtual').textContent = new Date().toLocaleDateString('pt-BR');
+            
+            // Configurar data padrão para sinais vitais
+            const hoje = new Date().toISOString().split('T')[0];
+            const agora = new Date().toTimeString().split(' ')[0].substring(0, 5);
+            document.getElementById('dataSinal').value = hoje;
+            document.getElementById('horaSinal').value = agora;
+
+            // Adicionar listeners para campos obrigatórios
+            setupFieldListeners();
+        });
+
+        // Configurar listeners para campos
+        function setupFieldListeners() {
+            const campos = ['nomeCompleto', 'dataNascimento', 'nomeMae', 'sexo', 'leito'];
+            
+            campos.forEach(campo => {
+                const elemento = document.getElementById(campo);
+                if (elemento) {
+                    elemento.addEventListener('input', atualizarHeader);
+                    elemento.addEventListener('change', atualizarHeader);
+                }
+            });
+
+            // Calcular idade automaticamente
+            document.getElementById('dataNascimento').addEventListener('change', calcularIdade);
+        }
+
+        // Toggle campo outros para sexo
+        function toggleOutroSexo() {
+            const sexo = document.getElementById('sexo').value;
+            const outroSexo = document.getElementById('outroSexo');
+            
+            if (sexo === 'Outros') {
+                outroSexo.style.display = 'block';
+                outroSexo.focus();
+            } else {
+                outroSexo.style.display = 'none';
+                outroSexo.value = '';
+            }
+        }
+
+        // Toggle campo outros para convênio
+        function toggleOutroConvenio() {
+            const convenio = document.getElementById('convenio').value;
+            const outroConvenio = document.getElementById('outroConvenio');
+            
+            if (convenio === 'Outros') {
+                outroConvenio.style.display = 'block';
+                outroConvenio.focus();
+            } else {
+                outroConvenio.style.display = 'none';
+                outroConvenio.value = '';
+            }
+        }
+
+        // Atualizar informações no header
+        function atualizarHeader() {
+            const nome = document.getElementById('nomeCompleto').value || 'Não informado';
+            const nascimento = document.getElementById('dataNascimento').value;
+            const mae = document.getElementById('nomeMae').value || 'Não informado';
+            const leito = document.getElementById('leito').value || '--';
+
+            document.getElementById('headerNome').textContent = nome;
+            document.getElementById('headerNascimento').textContent = nascimento ? new Date(nascimento + 'T00:00:00').toLocaleDateString('pt-BR') : '--/--/----';
+            document.getElementById('headerMae').textContent = mae;
+            document.getElementById('headerLeito').textContent = leito;
+        }
+
+        // Calcular idade
+        function calcularIdade() {
+            const nascimento = document.getElementById('dataNascimento').value;
+            if (nascimento) {
+                const hoje = new Date();
+                const dataNasc = new Date(nascimento + 'T00:00:00');
+                let idade = hoje.getFullYear() - dataNasc.getFullYear();
+                const mes = hoje.getMonth() - dataNasc.getMonth();
+                
+                if (mes < 0 || (mes === 0 && hoje.getDate() < dataNasc.getDate())) {
+                    idade--;
+                }
+                
+                document.getElementById('idade').value = idade + ' anos';
+            }
+        }
+
+        // Navegação entre abas
+        function showTab(tabName) {
+            // Esconder todas as abas
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remover classe active de todos os botões
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Mostrar aba selecionada
+            document.getElementById(tabName).classList.add('active');
+            
+            // Adicionar classe active ao botão clicado
+            event.target.classList.add('active');
+        }
+
+        // Adicionar sinal vital
+        function adicionarSinalVital() {
+            document.getElementById('modalSinais').classList.add('active');
+        }
+
+        // Salvar sinal vital
+        function salvarSinalVital() {
+            const data = document.getElementById('dataSinal').value;
+            const hora = document.getElementById('horaSinal').value;
+            const pressao = document.getElementById('pressao').value;
+            const fc = document.getElementById('frequenciaCardiaca').value;
+            const fr = document.getElementById('frequenciaRespiratoria').value;
+            const temp = document.getElementById('temperatura').value;
+            const spo2 = document.getElementById('saturacao').value;
+            const glicemia = document.getElementById('glicemia').value;
+            const dor = document.getElementById('dor').value;
+            const obs = document.getElementById('observacoesSinal').value;
+
+            if (!data || !hora) {
+                alert('Data e hora são obrigatórios!');
+                return;
+            }
+
+            const dataFormatada = new Date(data + 'T00:00:00').toLocaleDateString('pt-BR');
+            const tabela = document.getElementById('tabelaSinaisVitais');
+            
+            const linha = document.createElement('tr');
+            linha.innerHTML = `
+                <td>${dataFormatada} ${hora}</td>
+                <td>${pressao || '-'}</td>
+                <td>${fc || '-'}</td>
+                <td>${fr || '-'}</td>
+                <td>${temp || '-'}</td>
+                <td>${spo2 || '-'}</td>
+                <td>${glicemia || '-'}</td>
+                <td>${dor || '-'}</td>
+                <td>${obs || '-'}</td>
+                <td class="no-print">
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-red-600 hover:text-red-800">🗑️</button>
+                </td>
+            `;
+            
+            tabela.appendChild(linha);
+            fecharModal('modalSinais');
+            limparFormularioSinais();
+        }
+
+        // Limpar formulário de sinais
+        function limparFormularioSinais() {
+            document.getElementById('pressao').value = '';
+            document.getElementById('frequenciaCardiaca').value = '';
+            document.getElementById('frequenciaRespiratoria').value = '';
+            document.getElementById('temperatura').value = '';
+            document.getElementById('saturacao').value = '';
+            document.getElementById('glicemia').value = '';
+            document.getElementById('dor').value = '';
+            document.getElementById('observacoesSinal').value = '';
+        }
+
+        // Adicionar evolução
+        function adicionarEvolucao() {
+            const agora = new Date();
+            const dataHora = agora.toLocaleString('pt-BR');
+            const hora = agora.getHours();
+            
+            // Definir cor baseada no turno (07h-19h = azul, 19h01-06h59 = vermelho)
+            const corTurno = (hora >= 7 && hora <= 19) ? 'text-blue-600' : 'text-red-600';
+            const nomeTurno = (hora >= 7 && hora <= 19) ? 'Diurno' : 'Noturno';
+            
+            const container = document.getElementById('listaEvolucoes');
+            const evolucao = document.createElement('div');
+            evolucao.className = 'border rounded-lg p-4 bg-gray-50';
+            evolucao.innerHTML = `
+                <div class="flex justify-between items-start mb-3">
+                    <div class="text-sm text-gray-600 flex-1">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                            <div><strong>Data/Hora:</strong> <span class="${corTurno}">${dataHora}</span></div>
+                            <div><strong>Turno:</strong> <span class="${corTurno}">${nomeTurno}</span></div>
+                            <div>
+                                <strong>Profissional:</strong> 
+                                <input type="text" class="ml-1 p-1 border rounded text-sm" placeholder="Nome do profissional" style="width: 150px;">
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-red-600 hover:text-red-800 no-print ml-2">🗑️</button>
+                </div>
+                <textarea class="w-full p-3 border rounded-lg h-24 ${corTurno}" placeholder="Descreva o relatório de enfermagem..."></textarea>
+            `;
+            
+            container.appendChild(evolucao);
+            evolucao.querySelector('input').focus();
+        }
+
+        // Adicionar prescrição de enfermagem
+        function adicionarPrescricaoEnfermagem() {
+            const container = document.getElementById('listaPrescricoes');
+            const prescricao = document.createElement('div');
+            prescricao.className = 'border rounded-lg p-4 bg-emerald-50 border-emerald-200 mb-3';
+            prescricao.innerHTML = `
+                <div class="flex justify-between items-start mb-3">
+                    <span class="text-xs bg-emerald-600 text-white px-2 py-1 rounded">ENFERMAGEM</span>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-red-600 hover:text-red-800 no-print">🗑️</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Cuidado de Enfermagem</label>
+                        <input type="text" class="cuidado-input w-full p-2 border rounded" placeholder="Descreva o cuidado de enfermagem...">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Frequência</label>
+                        <select class="frequencia-enf-select w-full p-2 border rounded" onchange="gerarHorariosEnfermagem(this)">
+                            <option value="">Selecione</option>
+                            <option value="1x/dia">1x ao dia</option>
+                            <option value="2x/dia">2x ao dia</option>
+                            <option value="3x/dia">3x ao dia</option>
+                            <option value="4x/dia">4x ao dia</option>
+                            <option value="6/6h">6/6h</option>
+                            <option value="8/8h">8/8h</option>
+                            <option value="12/12h">12/12h</option>
+                            <option value="SN">Se necessário</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="horarios-enf-container" style="display: none;">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Horários de Execução</label>
+                    <div class="horarios-enf-grid"></div>
+                </div>
+                <div class="mt-3">
+                    <button onclick="salvarPrescricaoEnfermagem(this)" class="bg-emerald-600 text-white px-4 py-2 rounded hover:bg-emerald-700 transition-colors">
+                        💾 Salvar Prescrição
+                    </button>
+                </div>
+            `;
+            
+            container.appendChild(prescricao);
+            prescricao.querySelector('input[type="text"]').focus();
+        }
+
+        // Adicionar prescrição médica
+        function adicionarPrescricaoMedica() {
+            const container = document.getElementById('listaPrescricoes');
+            const prescricao = document.createElement('div');
+            prescricao.className = 'border rounded-lg p-4 bg-blue-50 border-blue-200 mb-3';
+            prescricao.innerHTML = `
+                <div class="flex justify-between items-start mb-3">
+                    <span class="text-xs bg-blue-600 text-white px-2 py-1 rounded">MÉDICA</span>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-red-600 hover:text-red-800 no-print">🗑️</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Medicamento</label>
+                        <input type="text" class="medicamento-input w-full p-2 border rounded" placeholder="Nome do medicamento">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Via</label>
+                        <select class="via-select w-full p-2 border rounded">
+                            <option value="">Selecione</option>
+                            <option value="VO">Via Oral (VO)</option>
+                            <option value="IV">Intravenosa (IV)</option>
+                            <option value="IM">Intramuscular (IM)</option>
+                            <option value="SC">Subcutânea (SC)</option>
+                            <option value="SL">Sublingual (SL)</option>
+                            <option value="Tópica">Tópica</option>
+                            <option value="Inalatória">Inalatória</option>
+                            <option value="Retal">Retal</option>
+                            <option value="Ocular">Ocular</option>
+                            <option value="Nasal">Nasal</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Dose</label>
+                        <input type="text" class="dose-input w-full p-2 border rounded" placeholder="Ex: 500mg, 1 comprimido">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Frequência</label>
+                        <select class="frequencia-select w-full p-2 border rounded" onchange="gerarHorarios(this)">
+                            <option value="">Selecione</option>
+                            <option value="1x/dia">1x ao dia</option>
+                            <option value="2x/dia">2x ao dia</option>
+                            <option value="3x/dia">3x ao dia</option>
+                            <option value="4x/dia">4x ao dia</option>
+                            <option value="6/6h">6/6h</option>
+                            <option value="8/8h">8/8h</option>
+                            <option value="12/12h">12/12h</option>
+                            <option value="24/24h">24/24h</option>
+                            <option value="SN">Se necessário</option>
+                            <option value="ACM">A critério médico</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Observações</label>
+                    <textarea class="observacoes-textarea w-full p-2 border rounded h-16" placeholder="Observações sobre a medicação..."></textarea>
+                </div>
+                <div class="horarios-container mt-3" style="display: none;">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Horários de Administração</label>
+                    <div class="horarios-grid"></div>
+                </div>
+                <div class="mt-3">
+                    <button onclick="salvarPrescricaoMedica(this)" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors">
+                        💾 Salvar Prescrição
+                    </button>
+                </div>
+            `;
+            
+            container.appendChild(prescricao);
+            prescricao.querySelector('input[type="text"]').focus();
+        }
+
+        // Gerar horários baseado na frequência
+        function gerarHorarios(selectElement) {
+            const prescricaoDiv = selectElement.closest('.border');
+            let horariosContainer = prescricaoDiv.querySelector('.horarios-container');
+            let horariosGrid = prescricaoDiv.querySelector('.horarios-grid');
+            const frequencia = selectElement.value;
+            
+            // Se não existir o container, criar
+            if (!horariosContainer) {
+                horariosContainer = document.createElement('div');
+                horariosContainer.className = 'horarios-container mt-3';
+                horariosContainer.innerHTML = `
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Horários de Administração</label>
+                    <div class="horarios-grid"></div>
+                `;
+                prescricaoDiv.insertBefore(horariosContainer, prescricaoDiv.querySelector('.mt-3:last-child'));
+                horariosGrid = horariosContainer.querySelector('.horarios-grid');
+            }
+            
+            if (!frequencia || frequencia === 'SN' || frequencia === 'ACM') {
+                horariosContainer.style.display = 'none';
+                return;
+            }
+            
+            horariosContainer.style.display = 'block';
+            horariosGrid.innerHTML = '';
+            
+            let horarios = [];
+            
+            switch(frequencia) {
+                case '1x/dia':
+                case '24/24h':
+                    horarios = ['08:00'];
+                    break;
+                case '2x/dia':
+                case '12/12h':
+                    horarios = ['08:00', '20:00'];
+                    break;
+                case '3x/dia':
+                case '8/8h':
+                    horarios = ['08:00', '16:00', '00:00'];
+                    break;
+                case '4x/dia':
+                case '6/6h':
+                    horarios = ['06:00', '12:00', '18:00', '00:00'];
+                    break;
+            }
+            
+            horarios.forEach(horario => {
+                const horarioDiv = document.createElement('div');
+                horarioDiv.className = 'flex items-center space-x-2 p-2 bg-white border rounded mb-2';
+                horarioDiv.innerHTML = `
+                    <input type="time" value="${horario}" class="p-1 border rounded text-sm">
+                    <span class="text-sm font-medium">${horario}</span>
+                    <div class="flex items-center space-x-4 ml-4">
+                        <label class="flex items-center space-x-1 text-sm">
+                            <input type="checkbox" class="w-4 h-4">
+                            <span>Administrado</span>
+                        </label>
+                        <input type="text" placeholder="Técnico responsável" class="p-1 border rounded text-sm" style="width: 150px;">
+                        <input type="datetime-local" class="p-1 border rounded text-sm" title="Data/hora real da administração">
+                    </div>
+                `;
+                horariosGrid.appendChild(horarioDiv);
+            });
+        }
+
+        // Gerar horários para enfermagem
+        function gerarHorariosEnfermagem(selectElement) {
+            const prescricaoDiv = selectElement.closest('.border');
+            let horariosContainer = prescricaoDiv.querySelector('.horarios-enf-container');
+            let horariosGrid = prescricaoDiv.querySelector('.horarios-enf-grid');
+            const frequencia = selectElement.value;
+            
+            // Se não existir o container, criar
+            if (!horariosContainer) {
+                horariosContainer = document.createElement('div');
+                horariosContainer.className = 'horarios-enf-container mt-3';
+                horariosContainer.innerHTML = `
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Horários de Execução</label>
+                    <div class="horarios-enf-grid"></div>
+                `;
+                prescricaoDiv.insertBefore(horariosContainer, prescricaoDiv.querySelector('.mt-3:last-child'));
+                horariosGrid = horariosContainer.querySelector('.horarios-enf-grid');
+            }
+            
+            if (!frequencia || frequencia === 'SN') {
+                horariosContainer.style.display = 'none';
+                return;
+            }
+            
+            horariosContainer.style.display = 'block';
+            horariosGrid.innerHTML = '';
+            
+            let horarios = [];
+            
+            switch(frequencia) {
+                case '1x/dia':
+                    horarios = ['08:00'];
+                    break;
+                case '2x/dia':
+                case '12/12h':
+                    horarios = ['08:00', '20:00'];
+                    break;
+                case '3x/dia':
+                case '8/8h':
+                    horarios = ['08:00', '16:00', '00:00'];
+                    break;
+                case '4x/dia':
+                case '6/6h':
+                    horarios = ['06:00', '12:00', '18:00', '00:00'];
+                    break;
+            }
+            
+            horarios.forEach(horario => {
+                const horarioDiv = document.createElement('div');
+                horarioDiv.className = 'flex items-center space-x-2 p-2 bg-white border rounded mb-2';
+                horarioDiv.innerHTML = `
+                    <input type="time" value="${horario}" class="p-1 border rounded text-sm">
+                    <span class="text-sm font-medium">${horario}</span>
+                    <div class="flex items-center space-x-4 ml-4">
+                        <label class="flex items-center space-x-1 text-sm">
+                            <input type="checkbox" class="w-4 h-4">
+                            <span>Executado</span>
+                        </label>
+                        <input type="text" placeholder="Técnico responsável" class="p-1 border rounded text-sm" style="width: 150px;">
+                        <input type="datetime-local" class="p-1 border rounded text-sm" title="Data/hora real da execução">
+                    </div>
+                `;
+                horariosGrid.appendChild(horarioDiv);
+            });
+        }
+
+        // Salvar prescrição de enfermagem
+        function salvarPrescricaoEnfermagem(botaoElement) {
+            const prescricaoDiv = botaoElement.closest('.border');
+            const cuidado = prescricaoDiv.querySelector('.cuidado-input').value;
+            const frequencia = prescricaoDiv.querySelector('.frequencia-enf-select').value;
+            
+            if (!cuidado || !frequencia) {
+                alert('Por favor, preencha todos os campos obrigatórios!');
+                return;
+            }
+            
+            // Transformar em prescrição salva
+            prescricaoDiv.className = 'border rounded-lg p-4 bg-emerald-100 border-emerald-300 mb-3';
+            prescricaoDiv.innerHTML = `
+                <div class="flex justify-between items-start mb-3">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-xs bg-emerald-600 text-white px-2 py-1 rounded">ENFERMAGEM</span>
+                        <span class="text-xs bg-green-600 text-white px-2 py-1 rounded">SALVA</span>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-red-600 hover:text-red-800 no-print">🗑️</button>
+                </div>
+                
+                <div class="bg-white rounded p-3 mb-3">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+                        <div><strong>Cuidado:</strong> ${cuidado}</div>
+                        <div><strong>Frequência:</strong> ${frequencia}</div>
+                    </div>
+                </div>
+                
+                ${prescricaoDiv.querySelector('.horarios-enf-container').style.display !== 'none' ? 
+                    prescricaoDiv.querySelector('.horarios-enf-container').outerHTML : ''}
+            `;
+            
+            alert('Prescrição de enfermagem salva com sucesso! Os horários estão disponíveis para controle.');
+        }
+
+        // Salvar prescrição médica
+        function salvarPrescricaoMedica(botaoElement) {
+            const prescricaoDiv = botaoElement.closest('.border');
+            const medicamento = prescricaoDiv.querySelector('.medicamento-input').value;
+            const via = prescricaoDiv.querySelector('.via-select').value;
+            const dose = prescricaoDiv.querySelector('.dose-input').value;
+            const frequencia = prescricaoDiv.querySelector('.frequencia-select').value;
+            const observacoes = prescricaoDiv.querySelector('.observacoes-textarea').value;
+            
+            if (!medicamento || !via || !dose || !frequencia) {
+                alert('Por favor, preencha todos os campos obrigatórios!');
+                return;
+            }
+            
+            // Transformar em prescrição salva
+            prescricaoDiv.className = 'border rounded-lg p-4 bg-blue-100 border-blue-300 mb-3';
+            prescricaoDiv.innerHTML = `
+                <div class="flex justify-between items-start mb-3">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-xs bg-blue-600 text-white px-2 py-1 rounded">MÉDICA</span>
+                        <span class="text-xs bg-green-600 text-white px-2 py-1 rounded">SALVA</span>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-red-600 hover:text-red-800 no-print">🗑️</button>
+                </div>
+                
+                <div class="bg-white rounded p-3 mb-3">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-2 text-sm">
+                        <div><strong>Medicamento:</strong> ${medicamento}</div>
+                        <div><strong>Via:</strong> ${via}</div>
+                        <div><strong>Dose:</strong> ${dose}</div>
+                        <div><strong>Frequência:</strong> ${frequencia}</div>
+                    </div>
+                    ${observacoes ? `<div class="mt-2 text-sm"><strong>Observações:</strong> ${observacoes}</div>` : ''}
+                </div>
+                
+                ${prescricaoDiv.querySelector('.horarios-container').style.display !== 'none' ? 
+                    prescricaoDiv.querySelector('.horarios-container').outerHTML : ''}
+            `;
+            
+            alert('Prescrição médica salva com sucesso! Os horários estão disponíveis para controle.');
+        }
+
+        // Adicionar exame
+        function adicionarExame() {
+            const agora = new Date().toLocaleDateString('pt-BR');
+            const container = document.getElementById('listaExames');
+            const exame = document.createElement('div');
+            exame.className = 'border rounded-lg p-4 bg-gray-50';
+            exame.innerHTML = `
+                <div class="flex justify-between items-start mb-3">
+                    <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Tipo de Exame</label>
+                            <select class="w-full p-2 border rounded">
+                                <option value="">Selecione o tipo</option>
+                                <option value="Hemograma">Hemograma</option>
+                                <option value="Glicemia">Glicemia</option>
+                                <option value="Ureia e Creatinina">Ureia e Creatinina</option>
+                                <option value="Eletrólitos">Eletrólitos (Na, K, Cl)</option>
+                                <option value="Gasometria">Gasometria Arterial</option>
+                                <option value="Coagulograma">Coagulograma</option>
+                                <option value="Enzimas Cardíacas">Enzimas Cardíacas</option>
+                                <option value="Raio-X Tórax">Raio-X de Tórax</option>
+                                <option value="Raio-X Abdome">Raio-X de Abdome</option>
+                                <option value="Tomografia">Tomografia Computadorizada</option>
+                                <option value="Ressonância">Ressonância Magnética</option>
+                                <option value="Ultrassom">Ultrassom</option>
+                                <option value="Ecocardiograma">Ecocardiograma</option>
+                                <option value="Eletrocardiograma">Eletrocardiograma (ECG)</option>
+                                <option value="Urina Tipo I">Urina Tipo I</option>
+                                <option value="Urocultura">Urocultura</option>
+                                <option value="Hemocultura">Hemocultura</option>
+                                <option value="Outros">Outros</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Data</label>
+                            <input type="date" class="w-full p-2 border rounded" value="${new Date().toISOString().split('T')[0]}">
+                        </div>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-red-600 hover:text-red-800 ml-3 no-print">🗑️</button>
+                </div>
+                <div class="mb-2">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Especificação (se outros)</label>
+                    <input type="text" class="w-full p-2 border rounded" placeholder="Especifique o exame se selecionou 'Outros'">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Resultado/Observações</label>
+                    <textarea class="w-full p-3 border rounded-lg h-20" placeholder="Resultado do exame ou observações..."></textarea>
+                </div>
+            `;
+            
+            container.appendChild(exame);
+            exame.querySelector('select').focus();
+        }
+
+        // Fechar modal
+        function fecharModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Toggle menu de ações
+        function toggleMenuAcoes() {
+            const submenu = document.getElementById('submenuAcoes');
+            submenu.classList.toggle('hidden');
+        }
+
+        // Fechar menu ao clicar fora
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('menuAcoes');
+            const submenu = document.getElementById('submenuAcoes');
+            
+            if (!menu.contains(event.target) && !submenu.contains(event.target)) {
+                submenu.classList.add('hidden');
+            }
+        });
+
+        // Salvar prontuário
+        function salvarProntuario() {
+            const nome = document.getElementById('nomeCompleto').value;
+            const leito = document.getElementById('leito').value;
+            
+            if (!nome || !leito) {
+                alert('Por favor, preencha pelo menos o nome do paciente e o leito antes de salvar!');
+                return;
+            }
+
+            // Coletar todos os dados do prontuário
+            const dados = coletarTodosDados();
+            
+            const id = 'prontuario_' + Date.now();
+            localStorage.setItem(id, JSON.stringify(dados));
+            
+            // Fechar menu
+            document.getElementById('submenuAcoes').classList.add('hidden');
+            
+            alert('✅ Prontuário salvo com sucesso!\n\nPaciente: ' + nome + '\nLeito: ' + leito + '\nData: ' + dados.dataSalvamento);
+        }
+
+        // Função para coletar todos os dados do prontuário
+        function coletarTodosDados() {
+            const dados = {
+                identificacao: {
+                    nome: document.getElementById('nomeCompleto').value,
+                    nascimento: document.getElementById('dataNascimento').value,
+                    idade: document.getElementById('idade').value,
+                    mae: document.getElementById('nomeMae').value,
+                    sexo: document.getElementById('sexo').value,
+                    outroSexo: document.getElementById('outroSexo').value,
+                    estadoCivil: document.getElementById('estadoCivil').value,
+                    cpf: document.getElementById('cpf').value,
+                    rg: document.getElementById('rg').value,
+                    endereco: document.getElementById('endereco').value,
+                    telefone: document.getElementById('telefone').value,
+                    convenio: document.getElementById('convenio').value,
+                    outroConvenio: document.getElementById('outroConvenio').value,
+                    leito: document.getElementById('leito').value,
+                    dataInternacao: document.getElementById('dataInternacao').value
+                },
+                anamnese: {
+                    queixaPrincipal: document.getElementById('queixaPrincipal').value,
+                    hda: document.getElementById('hda').value,
+                    hpp: document.getElementById('hpp').value,
+                    alergias: document.getElementById('alergias').value,
+                    medicacoes: document.getElementById('medicacoes').value,
+                    historiaFamiliar: document.getElementById('historiaFamiliar').value,
+                    habitos: document.getElementById('habitos').value,
+                    evolucaoSOAP: coletarEvolucaoSOAP()
+                },
+                diagnostico: {
+                    hipoteses: document.getElementById('hipotesesDiagnosticas').value,
+                    cidPrincipal: document.getElementById('cidPrincipal').value,
+                    descricaoPrincipal: document.getElementById('descricaoPrincipal').value,
+                    diagnosticosSecundarios: coletarDiagnosticosSecundarios(),
+                    planoTerapeutico: document.getElementById('planoTerapeutico').value
+                },
+                sinaisVitais: coletarSinaisVitais(),
+                evolucoes: coletarEvolucoes(),
+                prescricoes: coletarPrescricoes(),
+                exames: coletarExames(),
+                sbar: coletarSBAR(),
+                timestamp: new Date().toISOString(),
+                dataSalvamento: new Date().toLocaleString('pt-BR')
+            };
+            
+            return dados;
+        }
+
+        // Funções auxiliares para coletar dados específicos
+        function coletarEvolucaoSOAP() {
+            const evolucoes = [];
+            const elementos = document.querySelectorAll('#listaSOAP > div');
+            
+            elementos.forEach(elemento => {
+                const profissional = elemento.querySelector('input[type="text"]').value;
+                const textareas = elemento.querySelectorAll('textarea');
+                
+                if (textareas.length >= 4) {
+                    evolucoes.push({
+                        profissional: profissional,
+                        subjetivo: textareas[0].value,
+                        objetivo: textareas[1].value,
+                        avaliacao: textareas[2].value,
+                        plano: textareas[3].value,
+                        dataHora: elemento.querySelector('.text-gray-600').textContent
+                    });
+                }
+            });
+            
+            return evolucoes;
+        }
+
+        function coletarDiagnosticosSecundarios() {
+            const diagnosticos = [];
+            const elementos = document.querySelectorAll('#diagnosticosSecundarios > div');
+            
+            elementos.forEach(elemento => {
+                const inputs = elemento.querySelectorAll('input');
+                if (inputs.length >= 2) {
+                    diagnosticos.push({
+                        cid: inputs[0].value,
+                        descricao: inputs[1].value
+                    });
+                }
+            });
+            
+            return diagnosticos;
+        }
+
+        function coletarSinaisVitais() {
+            const sinais = [];
+            const linhas = document.querySelectorAll('#tabelaSinaisVitais tr');
+            
+            linhas.forEach(linha => {
+                const celulas = linha.querySelectorAll('td');
+                if (celulas.length >= 9) {
+                    sinais.push({
+                        dataHora: celulas[0].textContent,
+                        pa: celulas[1].textContent,
+                        fc: celulas[2].textContent,
+                        fr: celulas[3].textContent,
+                        temp: celulas[4].textContent,
+                        spo2: celulas[5].textContent,
+                        glicemia: celulas[6].textContent,
+                        dor: celulas[7].textContent,
+                        observacoes: celulas[8].textContent
+                    });
+                }
+            });
+            
+            return sinais;
+        }
+
+        function coletarEvolucoes() {
+            const evolucoes = [];
+            const elementos = document.querySelectorAll('#listaEvolucoes > div');
+            
+            elementos.forEach(elemento => {
+                const profissional = elemento.querySelector('input[type="text"]').value;
+                const textarea = elemento.querySelector('textarea').value;
+                const dataHora = elemento.querySelector('.text-gray-600').textContent;
+                
+                evolucoes.push({
+                    profissional: profissional,
+                    relatorio: textarea,
+                    dataHora: dataHora
+                });
+            });
+            
+            return evolucoes;
+        }
+
+        function coletarPrescricoes() {
+            const prescricoes = [];
+            const elementos = document.querySelectorAll('#listaPrescricoes > div');
+            
+            elementos.forEach(elemento => {
+                const tipo = elemento.querySelector('span').textContent;
+                
+                if (tipo === 'MÉDICA') {
+                    const medicamento = elemento.querySelector('.medicamento-input')?.value || 
+                                      elemento.textContent.match(/Medicamento:\s*([^Via]+)/)?.[1]?.trim();
+                    const via = elemento.querySelector('.via-select')?.value || 
+                               elemento.textContent.match(/Via:\s*([^Dose]+)/)?.[1]?.trim();
+                    const dose = elemento.querySelector('.dose-input')?.value || 
+                                elemento.textContent.match(/Dose:\s*([^Frequência]+)/)?.[1]?.trim();
+                    const frequencia = elemento.querySelector('.frequencia-select')?.value || 
+                                      elemento.textContent.match(/Frequência:\s*([^\n]+)/)?.[1]?.trim();
+                    
+                    prescricoes.push({
+                        tipo: 'Médica',
+                        medicamento: medicamento,
+                        via: via,
+                        dose: dose,
+                        frequencia: frequencia
+                    });
+                } else if (tipo === 'ENFERMAGEM') {
+                    const cuidado = elemento.querySelector('.cuidado-input')?.value || 
+                                   elemento.textContent.match(/Cuidado:\s*([^Frequência]+)/)?.[1]?.trim();
+                    const frequencia = elemento.querySelector('.frequencia-enf-select')?.value || 
+                                      elemento.textContent.match(/Frequência:\s*([^\n]+)/)?.[1]?.trim();
+                    
+                    prescricoes.push({
+                        tipo: 'Enfermagem',
+                        cuidado: cuidado,
+                        frequencia: frequencia
+                    });
+                }
+            });
+            
+            return prescricoes;
+        }
+
+        function coletarExames() {
+            const exames = [];
+            const elementos = document.querySelectorAll('#listaExames > div');
+            
+            elementos.forEach(elemento => {
+                const tipo = elemento.querySelector('select').value;
+                const data = elemento.querySelector('input[type="date"]').value;
+                const especificacao = elemento.querySelector('input[type="text"]').value;
+                const resultado = elemento.querySelector('textarea').value;
+                
+                exames.push({
+                    tipo: tipo,
+                    data: data,
+                    especificacao: especificacao,
+                    resultado: resultado
+                });
+            });
+            
+            return exames;
+        }
+
+        function coletarSBAR() {
+            const sbars = [];
+            const elementos = document.querySelectorAll('#listaSBAR > div');
+            
+            elementos.forEach(elemento => {
+                const profissional = elemento.querySelector('input[type="text"]').value;
+                const textareas = elemento.querySelectorAll('textarea');
+                const dataHora = elemento.querySelector('.text-gray-600').textContent;
+                
+                if (textareas.length >= 4) {
+                    sbars.push({
+                        profissional: profissional,
+                        situacao: textareas[0].value,
+                        background: textareas[1].value,
+                        assessment: textareas[2].value,
+                        recommendation: textareas[3].value,
+                        dataHora: dataHora
+                    });
+                }
+            });
+            
+            return sbars;
+        }
+
+        // Abrir meus prontuários
+        function abrirMeusProntuarios() {
+            document.getElementById('submenuAcoes').classList.add('hidden');
+            carregarProntuariosSalvos();
+            document.getElementById('modalProntuarios').classList.add('active');
+        }
+
+        // Carregar prontuários salvos
+        function carregarProntuariosSalvos() {
+            const container = document.getElementById('listaProntuariosSalvos');
+            container.innerHTML = '';
+            
+            const prontuarios = [];
+            
+            // Buscar todos os prontuários no localStorage
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key.startsWith('prontuario_')) {
+                    try {
+                        const dados = JSON.parse(localStorage.getItem(key));
+                        prontuarios.push({ id: key, dados: dados });
+                    } catch (e) {
+                        console.error('Erro ao carregar prontuário:', e);
+                    }
+                }
+            }
+            
+            if (prontuarios.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 text-gray-500">
+                        <p class="text-lg">📋 Nenhum prontuário salvo ainda</p>
+                        <p class="text-sm mt-2">Preencha um prontuário e clique em "Salvar" para vê-lo aqui</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Ordenar por data (mais recente primeiro)
+            prontuarios.sort((a, b) => new Date(b.dados.timestamp) - new Date(a.dados.timestamp));
+            
+            prontuarios.forEach(prontuario => {
+                const item = document.createElement('div');
+                item.className = 'border rounded-lg p-4 bg-gray-50 hover:bg-gray-100 transition-colors';
+                
+                const nome = prontuario.dados.identificacao.nome || 'Nome não informado';
+                const leito = prontuario.dados.identificacao.leito || 'Leito não informado';
+                const dataSalvamento = prontuario.dados.dataSalvamento || 'Data não disponível';
+                
+                item.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-gray-800">${nome}</h4>
+                            <div class="text-sm text-gray-600 mt-1">
+                                <p><strong>Leito:</strong> ${leito}</p>
+                                <p><strong>Salvo em:</strong> ${dataSalvamento}</p>
+                            </div>
+                        </div>
+                        <div class="flex space-x-2 ml-4">
+                            <button onclick="carregarProntuario('${prontuario.id}')" class="bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700">
+                                📂 Carregar
+                            </button>
+                            <button onclick="excluirProntuario('${prontuario.id}')" class="bg-red-600 text-white px-3 py-1 rounded text-sm hover:bg-red-700">
+                                🗑️ Excluir
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(item);
+            });
+        }
+
+        // Carregar prontuário específico
+        function carregarProntuario(id) {
+            try {
+                const dados = JSON.parse(localStorage.getItem(id));
+                
+                if (!dados) {
+                    alert('Erro: Prontuário não encontrado!');
+                    return;
+                }
+                
+                // Limpar dados atuais
+                limparFormulario();
+                
+                // Carregar dados de identificação
+                if (dados.identificacao) {
+                    Object.keys(dados.identificacao).forEach(campo => {
+                        const elemento = document.getElementById(campo);
+                        if (elemento) {
+                            elemento.value = dados.identificacao[campo] || '';
+                        }
+                    });
+                }
+                
+                // Carregar dados de anamnese (campos simples)
+                if (dados.anamnese) {
+                    const camposSimples = ['queixaPrincipal', 'hda', 'hpp', 'alergias', 'medicacoes', 'historiaFamiliar', 'habitos'];
+                    camposSimples.forEach(campo => {
+                        const elemento = document.getElementById(campo);
+                        if (elemento && dados.anamnese[campo]) {
+                            elemento.value = dados.anamnese[campo];
+                        }
+                    });
+                    
+                    // Carregar evoluções SOAP
+                    if (dados.anamnese.evolucaoSOAP) {
+                        dados.anamnese.evolucaoSOAP.forEach(soap => {
+                            recriarSOAP(soap);
+                        });
+                    }
+                }
+                
+                // Carregar dados de diagnóstico
+                if (dados.diagnostico) {
+                    const camposSimples = ['hipoteses', 'cidPrincipal', 'descricaoPrincipal', 'planoTerapeutico'];
+                    camposSimples.forEach(campo => {
+                        const elemento = document.getElementById(campo);
+                        if (elemento && dados.diagnostico[campo]) {
+                            elemento.value = dados.diagnostico[campo];
+                        }
+                    });
+                    
+                    // Carregar diagnósticos secundários
+                    if (dados.diagnostico.diagnosticosSecundarios) {
+                        dados.diagnostico.diagnosticosSecundarios.forEach(diag => {
+                            recriarDiagnosticoSecundario(diag);
+                        });
+                    }
+                }
+                
+                // Carregar sinais vitais
+                if (dados.sinaisVitais) {
+                    dados.sinaisVitais.forEach(sinal => {
+                        recriarSinalVital(sinal);
+                    });
+                }
+                
+                // Carregar evoluções
+                if (dados.evolucoes) {
+                    dados.evolucoes.forEach(evolucao => {
+                        recriarEvolucao(evolucao);
+                    });
+                }
+                
+                // Carregar prescrições
+                if (dados.prescricoes) {
+                    dados.prescricoes.forEach(prescricao => {
+                        recriarPrescricao(prescricao);
+                    });
+                }
+                
+                // Carregar exames
+                if (dados.exames) {
+                    dados.exames.forEach(exame => {
+                        recriarExame(exame);
+                    });
+                }
+                
+                // Carregar SBAR
+                if (dados.sbar) {
+                    dados.sbar.forEach(sbar => {
+                        recriarSBAR(sbar);
+                    });
+                }
+                
+                // Atualizar header e calcular idade
+                atualizarHeader();
+                calcularIdade();
+                
+                // Fechar modal
+                fecharModal('modalProntuarios');
+                
+                // Ir para primeira aba
+                showTab('identificacao');
+                
+                alert('✅ Prontuário carregado com sucesso!');
+                
+            } catch (e) {
+                alert('Erro ao carregar prontuário: ' + e.message);
+            }
+        }
+
+        // Funções para recriar elementos salvos
+        function limparFormulario() {
+            // Limpar campos de texto
+            document.querySelectorAll('input[type="text"], input[type="date"], input[type="tel"], input[type="number"], textarea, select').forEach(campo => {
+                campo.value = '';
+            });
+            
+            // Limpar listas dinâmicas
+            document.getElementById('listaSOAP').innerHTML = '';
+            document.getElementById('diagnosticosSecundarios').innerHTML = '';
+            document.getElementById('tabelaSinaisVitais').innerHTML = '';
+            document.getElementById('listaEvolucoes').innerHTML = '';
+            document.getElementById('listaPrescricoes').innerHTML = '';
+            document.getElementById('listaExames').innerHTML = '';
+            document.getElementById('listaSBAR').innerHTML = '';
+        }
+
+        function recriarSOAP(soap) {
+            const container = document.getElementById('listaSOAP');
+            const elemento = document.createElement('div');
+            elemento.className = 'border rounded-lg p-4 bg-gray-50';
+            elemento.innerHTML = `
+                <div class="flex justify-between items-start mb-4">
+                    <div class="text-sm text-gray-600 flex-1">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                            <div><strong>Data/Hora:</strong> <span>${soap.dataHora}</span></div>
+                            <div><strong>Profissional:</strong> 
+                                <input type="text" class="ml-1 p-1 border rounded text-sm" value="${soap.profissional}" style="width: 150px;">
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-red-600 hover:text-red-800 no-print ml-2">🗑️</button>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <span class="bg-blue-600 text-white px-2 py-1 rounded text-xs font-bold mr-2">S</span>
+                            Subjetivo
+                        </label>
+                        <textarea class="w-full p-3 border rounded-lg h-24">${soap.subjetivo}</textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <span class="bg-green-600 text-white px-2 py-1 rounded text-xs font-bold mr-2">O</span>
+                            Objetivo
+                        </label>
+                        <textarea class="w-full p-3 border rounded-lg h-24">${soap.objetivo}</textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <span class="bg-yellow-600 text-white px-2 py-1 rounded text-xs font-bold mr-2">A</span>
+                            Avaliação
+                        </label>
+                        <textarea class="w-full p-3 border rounded-lg h-24">${soap.avaliacao}</textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <span class="bg-red-600 text-white px-2 py-1 rounded text-xs font-bold mr-2">P</span>
+                            Plano
+                        </label>
+                        <textarea class="w-full p-3 border rounded-lg h-24">${soap.plano}</textarea>
+                    </div>
+                </div>
+            `;
+            container.appendChild(elemento);
+        }
+
+        function recriarDiagnosticoSecundario(diag) {
+            const container = document.getElementById('diagnosticosSecundarios');
+            const elemento = document.createElement('div');
+            elemento.className = 'flex items-center space-x-3 p-3 border rounded-lg bg-gray-50';
+            elemento.innerHTML = `
+                <input type="text" class="w-24 p-2 border rounded" value="${diag.cid}">
+                <input type="text" class="flex-1 p-2 border rounded" value="${diag.descricao}">
+                <button onclick="this.parentElement.remove()" class="text-red-600 hover:text-red-800 no-print">🗑️</button>
+            `;
+            container.appendChild(elemento);
+        }
+
+        function recriarSinalVital(sinal) {
+            const tabela = document.getElementById('tabelaSinaisVitais');
+            const linha = document.createElement('tr');
+            linha.innerHTML = `
+                <td>${sinal.dataHora}</td>
+                <td>${sinal.pa}</td>
+                <td>${sinal.fc}</td>
+                <td>${sinal.fr}</td>
+                <td>${sinal.temp}</td>
+                <td>${sinal.spo2}</td>
+                <td>${sinal.glicemia}</td>
+                <td>${sinal.dor}</td>
+                <td>${sinal.observacoes}</td>
+                <td class="no-print">
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-red-600 hover:text-red-800">🗑️</button>
+                </td>
+            `;
+            tabela.appendChild(linha);
+        }
+
+        function recriarEvolucao(evolucao) {
+            const container = document.getElementById('listaEvolucoes');
+            const elemento = document.createElement('div');
+            elemento.className = 'border rounded-lg p-4 bg-gray-50';
+            elemento.innerHTML = `
+                <div class="flex justify-between items-start mb-3">
+                    <div class="text-sm text-gray-600 flex-1">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                            <div><strong>Data/Hora:</strong> <span>${evolucao.dataHora}</span></div>
+                            <div>
+                                <strong>Profissional:</strong> 
+                                <input type="text" class="ml-1 p-1 border rounded text-sm" value="${evolucao.profissional}" style="width: 150px;">
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-red-600 hover:text-red-800 no-print ml-2">🗑️</button>
+                </div>
+                <textarea class="w-full p-3 border rounded-lg h-24">${evolucao.relatorio}</textarea>
+            `;
+            container.appendChild(elemento);
+        }
+
+        function recriarPrescricao(prescricao) {
+            const container = document.getElementById('listaPrescricoes');
+            const elemento = document.createElement('div');
+            
+            if (prescricao.tipo === 'Médica') {
+                elemento.className = 'border rounded-lg p-4 bg-blue-100 border-blue-300 mb-3';
+                elemento.innerHTML = `
+                    <div class="flex justify-between items-start mb-3">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xs bg-blue-600 text-white px-2 py-1 rounded">MÉDICA</span>
+                            <span class="text-xs bg-green-600 text-white px-2 py-1 rounded">SALVA</span>
+                        </div>
+                        <button onclick="this.parentElement.parentElement.remove()" class="text-red-600 hover:text-red-800 no-print">🗑️</button>
+                    </div>
+                    
+                    <div class="bg-white rounded p-3 mb-3">
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-2 text-sm">
+                            <div><strong>Medicamento:</strong> ${prescricao.medicamento || 'N/A'}</div>
+                            <div><strong>Via:</strong> ${prescricao.via || 'N/A'}</div>
+                            <div><strong>Dose:</strong> ${prescricao.dose || 'N/A'}</div>
+                            <div><strong>Frequência:</strong> ${prescricao.frequencia || 'N/A'}</div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                elemento.className = 'border rounded-lg p-4 bg-emerald-100 border-emerald-300 mb-3';
+                elemento.innerHTML = `
+                    <div class="flex justify-between items-start mb-3">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xs bg-emerald-600 text-white px-2 py-1 rounded">ENFERMAGEM</span>
+                            <span class="text-xs bg-green-600 text-white px-2 py-1 rounded">SALVA</span>
+                        </div>
+                        <button onclick="this.parentElement.parentElement.remove()" class="text-red-600 hover:text-red-800 no-print">🗑️</button>
+                    </div>
+                    
+                    <div class="bg-white rounded p-3 mb-3">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+                            <div><strong>Cuidado:</strong> ${prescricao.cuidado || 'N/A'}</div>
+                            <div><strong>Frequência:</strong> ${prescricao.frequencia || 'N/A'}</div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            container.appendChild(elemento);
+        }
+
+        function recriarExame(exame) {
+            const container = document.getElementById('listaExames');
+            const elemento = document.createElement('div');
+            elemento.className = 'border rounded-lg p-4 bg-gray-50';
+            elemento.innerHTML = `
+                <div class="flex justify-between items-start mb-3">
+                    <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Tipo de Exame</label>
+                            <select class="w-full p-2 border rounded">
+                                <option value="${exame.tipo}" selected>${exame.tipo}</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Data</label>
+                            <input type="date" class="w-full p-2 border rounded" value="${exame.data}">
+                        </div>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-red-600 hover:text-red-800 ml-3 no-print">🗑️</button>
+                </div>
+                <div class="mb-2">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Especificação (se outros)</label>
+                    <input type="text" class="w-full p-2 border rounded" value="${exame.especificacao}">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Resultado/Observações</label>
+                    <textarea class="w-full p-3 border rounded-lg h-20">${exame.resultado}</textarea>
+                </div>
+            `;
+            container.appendChild(elemento);
+        }
+
+        function recriarSBAR(sbar) {
+            const container = document.getElementById('listaSBAR');
+            const elemento = document.createElement('div');
+            elemento.className = 'border rounded-lg p-4 bg-gray-50';
+            elemento.innerHTML = `
+                <div class="flex justify-between items-start mb-4">
+                    <div class="text-sm text-gray-600 flex-1">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                            <div><strong>Data/Hora:</strong> <span>${sbar.dataHora}</span></div>
+                            <div>
+                                <strong>Profissional:</strong> 
+                                <input type="text" class="ml-1 p-1 border rounded text-sm" value="${sbar.profissional}" style="width: 150px;">
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-red-600 hover:text-red-800 no-print ml-2">🗑️</button>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs mr-2">S</span>
+                            Situação
+                        </label>
+                        <textarea class="w-full p-3 border rounded-lg h-20">${sbar.situacao}</textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs mr-2">B</span>
+                            Background (Histórico)
+                        </label>
+                        <textarea class="w-full p-3 border rounded-lg h-20">${sbar.background}</textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-xs mr-2">A</span>
+                            Assessment (Avaliação)
+                        </label>
+                        <textarea class="w-full p-3 border rounded-lg h-20">${sbar.assessment}</textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-xs mr-2">R</span>
+                            Recommendation (Recomendação)
+                        </label>
+                        <textarea class="w-full p-3 border rounded-lg h-20">${sbar.recommendation}</textarea>
+                    </div>
+                </div>
+            `;
+            container.appendChild(elemento);
+        }
+
+        // Excluir prontuário
+        function excluirProntuario(id) {
+            if (confirm('⚠️ Tem certeza que deseja excluir este prontuário?\n\nEsta ação não pode ser desfeita.')) {
+                localStorage.removeItem(id);
+                carregarProntuariosSalvos();
+                alert('✅ Prontuário excluído com sucesso!');
+            }
+        }
+
+        // Novo prontuário
+        function novoProntuario() {
+            if (confirm('⚠️ Tem certeza que deseja criar um novo prontuário?\n\nTodos os dados não salvos serão perdidos.')) {
+                location.reload();
+            }
+        }
+
+        // Gerar PDF com dados salvos
+        function gerarPDF() {
+            document.getElementById('submenuAcoes').classList.add('hidden');
+            
+            const nome = document.getElementById('nomeCompleto').value || 'Paciente';
+            const leito = document.getElementById('leito').value || 'N/A';
+            
+            if (!nome || nome === 'Paciente') {
+                alert('⚠️ Por favor, preencha pelo menos o nome do paciente antes de gerar o PDF!');
+                return;
+            }
+            
+            try {
+                // Verificar se jsPDF está disponível
+                if (typeof window.jspdf === 'undefined' || !window.jspdf.jsPDF) {
+                    alert('❌ Biblioteca PDF não disponível.\n\n✅ Use "Salvar HTML" como alternativa confiável.');
+                    return;
+                }
+                
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+                
+                // Coletar todos os dados atuais
+                const dados = coletarTodosDados();
+                
+                // Configurar fonte
+                doc.setFont('helvetica');
+                let yPos = 20;
+                
+                // Função auxiliar para verificar nova página
+                function verificarNovaPagina(espacoNecessario = 20) {
+                    if (yPos + espacoNecessario > 280) {
+                        doc.addPage();
+                        yPos = 20;
+                    }
+                }
+                
+                // Função auxiliar para adicionar texto com quebra de linha
+                function adicionarTexto(texto, tamanhoFonte = 10, espacamento = 6) {
+                    doc.setFontSize(tamanhoFonte);
+                    if (texto.length > 80) {
+                        const linhas = doc.splitTextToSize(texto, 170);
+                        verificarNovaPagina(linhas.length * espacamento + 10);
+                        doc.text(linhas, 20, yPos);
+                        yPos += linhas.length * espacamento;
+                    } else {
+                        verificarNovaPagina();
+                        doc.text(texto, 20, yPos);
+                        yPos += espacamento;
+                    }
+                }
+                
+                // Cabeçalho
+                doc.setFontSize(16);
+                doc.text('PRONTUÁRIO ELETRÔNICO DE ENFERMAGEM', 20, yPos);
+                yPos += 15;
+                
+                doc.setFontSize(12);
+                doc.text('Paciente: ' + dados.identificacao.nome, 20, yPos);
+                yPos += 8;
+                doc.text('Leito: ' + dados.identificacao.leito, 20, yPos);
+                yPos += 8;
+                doc.text('Data de Geração: ' + new Date().toLocaleString('pt-BR'), 20, yPos);
+                yPos += 15;
+                
+                // IDENTIFICAÇÃO
+                adicionarTexto('IDENTIFICAÇÃO DO PACIENTE', 14, 10);
+                yPos += 5;
+                
+                if (dados.identificacao.nome) adicionarTexto('Nome: ' + dados.identificacao.nome);
+                if (dados.identificacao.nascimento) adicionarTexto('Data de Nascimento: ' + new Date(dados.identificacao.nascimento + 'T00:00:00').toLocaleDateString('pt-BR'));
+                if (dados.identificacao.idade) adicionarTexto('Idade: ' + dados.identificacao.idade);
+                if (dados.identificacao.mae) adicionarTexto('Nome da Mãe: ' + dados.identificacao.mae);
+                if (dados.identificacao.sexo) adicionarTexto('Sexo: ' + dados.identificacao.sexo);
+                if (dados.identificacao.cpf) adicionarTexto('CPF: ' + dados.identificacao.cpf);
+                if (dados.identificacao.telefone) adicionarTexto('Telefone: ' + dados.identificacao.telefone);
+                if (dados.identificacao.convenio) adicionarTexto('Convênio: ' + dados.identificacao.convenio);
+                if (dados.identificacao.dataInternacao) adicionarTexto('Data de Internação: ' + new Date(dados.identificacao.dataInternacao + 'T00:00:00').toLocaleDateString('pt-BR'));
+                
+                yPos += 10;
+                
+                // ANAMNESE
+                if (dados.anamnese.queixaPrincipal || dados.anamnese.hda || dados.anamnese.hpp) {
+                    adicionarTexto('ANAMNESE E HISTÓRICO', 14, 10);
+                    yPos += 5;
+                    
+                    if (dados.anamnese.queixaPrincipal) {
+                        adicionarTexto('Queixa Principal:', 11, 8);
+                        adicionarTexto(dados.anamnese.queixaPrincipal, 10, 6);
+                        yPos += 5;
+                    }
+                    
+                    if (dados.anamnese.hda) {
+                        adicionarTexto('História da Doença Atual:', 11, 8);
+                        adicionarTexto(dados.anamnese.hda, 10, 6);
+                        yPos += 5;
+                    }
+                    
+                    if (dados.anamnese.hpp) {
+                        adicionarTexto('História Patológica Pregressa:', 11, 8);
+                        adicionarTexto(dados.anamnese.hpp, 10, 6);
+                        yPos += 5;
+                    }
+                    
+                    if (dados.anamnese.alergias) {
+                        adicionarTexto('Alergias: ' + dados.anamnese.alergias);
+                    }
+                    
+                    if (dados.anamnese.medicacoes) {
+                        adicionarTexto('Medicações em Uso: ' + dados.anamnese.medicacoes);
+                    }
+                    
+                    yPos += 10;
+                }
+                
+                // DIAGNÓSTICO
+                if (dados.diagnostico.hipoteses || dados.diagnostico.cidPrincipal) {
+                    adicionarTexto('DIAGNÓSTICO', 14, 10);
+                    yPos += 5;
+                    
+                    if (dados.diagnostico.hipoteses) {
+                        adicionarTexto('Hipóteses Diagnósticas:', 11, 8);
+                        adicionarTexto(dados.diagnostico.hipoteses, 10, 6);
+                        yPos += 5;
+                    }
+                    
+                    if (dados.diagnostico.cidPrincipal) {
+                        adicionarTexto('CID-10 Principal: ' + dados.diagnostico.cidPrincipal + 
+                                     (dados.diagnostico.descricaoPrincipal ? ' - ' + dados.diagnostico.descricaoPrincipal : ''));
+                    }
+                    
+                    if (dados.diagnostico.diagnosticosSecundarios && dados.diagnostico.diagnosticosSecundarios.length > 0) {
+                        adicionarTexto('Diagnósticos Secundários:', 11, 8);
+                        dados.diagnostico.diagnosticosSecundarios.forEach(diag => {
+                            if (diag.cid || diag.descricao) {
+                                adicionarTexto('• ' + (diag.cid || 'N/A') + ' - ' + (diag.descricao || 'N/A'));
+                            }
+                        });
+                    }
+                    
+                    yPos += 10;
+                }
+                
+                // SINAIS VITAIS
+                if (dados.sinaisVitais && dados.sinaisVitais.length > 0) {
+                    adicionarTexto('SINAIS VITAIS', 14, 10);
+                    yPos += 5;
+                    
+                    dados.sinaisVitais.forEach(sinal => {
+                        const linhaSinal = sinal.dataHora + ' - PA:' + sinal.pa + ' FC:' + sinal.fc + 
+                                         ' FR:' + sinal.fr + ' T:' + sinal.temp + '°C SpO2:' + sinal.spo2 + '%';
+                        adicionarTexto(linhaSinal);
+                        if (sinal.observacoes && sinal.observacoes !== '-') {
+                            adicionarTexto('  Obs: ' + sinal.observacoes, 9, 5);
+                        }
+                    });
+                    
+                    yPos += 10;
+                }
+                
+                // PRESCRIÇÕES
+                if (dados.prescricoes && dados.prescricoes.length > 0) {
+                    adicionarTexto('PRESCRIÇÕES', 14, 10);
+                    yPos += 5;
+                    
+                    dados.prescricoes.forEach(prescricao => {
+                        if (prescricao.tipo === 'Médica') {
+                            adicionarTexto('MÉDICA: ' + (prescricao.medicamento || 'N/A') + 
+                                         ' - ' + (prescricao.dose || 'N/A') + 
+                                         ' - ' + (prescricao.via || 'N/A') + 
+                                         ' - ' + (prescricao.frequencia || 'N/A'), 10, 7);
+                        } else {
+                            adicionarTexto('ENFERMAGEM: ' + (prescricao.cuidado || 'N/A') + 
+                                         ' - ' + (prescricao.frequencia || 'N/A'), 10, 7);
+                        }
+                    });
+                    
+                    yPos += 10;
+                }
+                
+                // EVOLUÇÕES
+                if (dados.evolucoes && dados.evolucoes.length > 0) {
+                    adicionarTexto('RELATÓRIOS DE ENFERMAGEM', 14, 10);
+                    yPos += 5;
+                    
+                    dados.evolucoes.forEach(evolucao => {
+                        adicionarTexto(evolucao.dataHora + ' - ' + (evolucao.profissional || 'N/A'), 11, 8);
+                        if (evolucao.relatorio) {
+                            adicionarTexto(evolucao.relatorio, 10, 6);
+                        }
+                        yPos += 5;
+                    });
+                    
+                    yPos += 10;
+                }
+                
+                // EXAMES
+                if (dados.exames && dados.exames.length > 0) {
+                    adicionarTexto('EXAMES', 14, 10);
+                    yPos += 5;
+                    
+                    dados.exames.forEach(exame => {
+                        if (exame.tipo) {
+                            adicionarTexto(exame.tipo + (exame.data ? ' (' + new Date(exame.data + 'T00:00:00').toLocaleDateString('pt-BR') + ')' : ''), 11, 8);
+                            if (exame.resultado) {
+                                adicionarTexto(exame.resultado, 10, 6);
+                            }
+                            yPos += 3;
+                        }
+                    });
+                }
+                
+                // Rodapé
+                const totalPaginas = doc.internal.getNumberOfPages();
+                for (let i = 1; i <= totalPaginas; i++) {
+                    doc.setPage(i);
+                    doc.setFontSize(8);
+                    doc.text('Página ' + i + ' de ' + totalPaginas, 20, 290);
+                    doc.text('Gerado em: ' + new Date().toLocaleString('pt-BR'), 150, 290);
+                }
+                
+                // Salvar PDF
+                const nomeArquivo = 'Prontuario_' + nome.replace(/\s+/g, '_') + '_' + leito + '_' + 
+                    new Date().toISOString().split('T')[0] + '.pdf';
+                doc.save(nomeArquivo);
+                
+                alert('✅ PDF gerado com sucesso!\n\nArquivo: ' + nomeArquivo + '\n\nO PDF contém todos os dados preenchidos no prontuário.');
+                
+            } catch (error) {
+                console.error('Erro ao gerar PDF:', error);
+                alert('❌ Erro ao gerar PDF: ' + error.message + '\n\n✅ Use "Salvar HTML" como alternativa confiável.');
+            }
+        }
+
+        // Salvar como HTML
+        function salvarHTML() {
+            document.getElementById('submenuAcoes').classList.add('hidden');
+            
+            const nome = document.getElementById('nomeCompleto').value || 'Paciente';
+            const leito = document.getElementById('leito').value || 'N/A';
+            
+            try {
+                // Criar uma cópia do documento atual
+                const htmlCompleto = document.documentElement.outerHTML;
+                
+                // Criar um blob com o HTML
+                const blob = new Blob([htmlCompleto], { type: 'text/html;charset=utf-8' });
+                
+                // Criar link para download
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                
+                // Nome do arquivo
+                const nomeArquivo = 'Prontuario_' + nome.replace(/\s+/g, '_') + '_' + leito + '_' + 
+                    new Date().toISOString().split('T')[0] + '.html';
+                link.download = nomeArquivo;
+                
+                // Adicionar ao DOM temporariamente e clicar
+                document.body.appendChild(link);
+                link.click();
+                
+                // Remover o link
+                document.body.removeChild(link);
+                URL.revokeObjectURL(link.href);
+                
+                alert('✅ Arquivo HTML salvo com sucesso!\n\nVocê pode abrir o arquivo em qualquer navegador ou imprimir como PDF usando Ctrl+P.');
+                
+            } catch (error) {
+                console.error('Erro ao salvar HTML:', error);
+                alert('❌ Erro ao salvar arquivo HTML: ' + error.message);
+            }
+        }
+
+        // Imprimir prontuário
+        function imprimirProntuario() {
+            document.getElementById('submenuAcoes').classList.add('hidden');
+            setTimeout(function() {
+                window.print();
+            }, 100);
+        }
+
+        // Adicionar diagnóstico secundário
+        function adicionarDiagnosticoSecundario() {
+            const container = document.getElementById('diagnosticosSecundarios');
+            const diagnostico = document.createElement('div');
+            diagnostico.className = 'flex items-center space-x-3 p-3 border rounded-lg bg-gray-50';
+            diagnostico.innerHTML = `
+                <input type="text" class="w-24 p-2 border rounded" placeholder="CID-10">
+                <input type="text" class="flex-1 p-2 border rounded" placeholder="Descrição do diagnóstico secundário">
+                <button onclick="this.parentElement.remove()" class="text-red-600 hover:text-red-800 no-print">🗑️</button>
+            `;
+            
+            container.appendChild(diagnostico);
+            diagnostico.querySelector('input').focus();
+        }
+
+        // Adicionar SOAP
+        function adicionarSOAP() {
+            const agora = new Date();
+            const dataHora = agora.toLocaleString('pt-BR');
+            const hora = agora.getHours();
+            
+            // Definir cor baseada no turno
+            const corTurno = (hora >= 7 && hora <= 19) ? 'text-blue-600' : 'text-red-600';
+            const nomeTurno = (hora >= 7 && hora <= 19) ? 'Diurno' : 'Noturno';
+            
+            const container = document.getElementById('listaSOAP');
+            const soap = document.createElement('div');
+            soap.className = 'border rounded-lg p-4 bg-gray-50';
+            soap.innerHTML = `
+                <div class="flex justify-between items-start mb-4">
+                    <div class="text-sm text-gray-600 flex-1">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                            <div><strong>Data/Hora:</strong> <span class="${corTurno}">${dataHora}</span></div>
+                            <div><strong>Turno:</strong> <span class="${corTurno}">${nomeTurno}</span></div>
+                            <div>
+                                <strong>Profissional:</strong> 
+                                <input type="text" class="ml-1 p-1 border rounded text-sm" placeholder="Nome do profissional" style="width: 150px;">
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-red-600 hover:text-red-800 no-print ml-2">🗑️</button>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <span class="bg-blue-600 text-white px-2 py-1 rounded text-xs font-bold mr-2">S</span>
+                            Subjetivo
+                        </label>
+                        <textarea class="w-full p-3 border rounded-lg h-24 ${corTurno}" placeholder="Informações relatadas pelo paciente ou familiares (sintomas, queixas, percepções, dores, sensações, emoções)..."></textarea>
+                        <p class="text-xs text-gray-500 mt-1">Ex: "Paciente refere dor abdominal intensa, náuseas e vômitos"</p>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <span class="bg-green-600 text-white px-2 py-1 rounded text-xs font-bold mr-2">O</span>
+                            Objetivo
+                        </label>
+                        <textarea class="w-full p-3 border rounded-lg h-24 ${corTurno}" placeholder="Observações do profissional, sinais vitais, exames físicos e laboratoriais (tudo que é mensurável ou observável)..."></textarea>
+                        <p class="text-xs text-gray-500 mt-1">Ex: "PA: 130x80 mmHg, FC: 92 bpm, abdome doloroso à palpação"</p>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <span class="bg-yellow-600 text-white px-2 py-1 rounded text-xs font-bold mr-2">A</span>
+                            Avaliação
+                        </label>
+                        <textarea class="w-full p-3 border rounded-lg h-24 ${corTurno}" placeholder="Interpretação do enfermeiro sobre o estado do paciente, evolução do quadro, resposta a intervenções..."></textarea>
+                        <p class="text-xs text-gray-500 mt-1">Ex: "Dor intensa sugestiva de processo inflamatório abdominal"</p>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <span class="bg-red-600 text-white px-2 py-1 rounded text-xs font-bold mr-2">P</span>
+                            Plano
+                        </label>
+                        <textarea class="w-full p-3 border rounded-lg h-24 ${corTurno}" placeholder="Condutas de enfermagem: intervenções, encaminhamentos, monitoramento, orientações..."></textarea>
+                        <p class="text-xs text-gray-500 mt-1">Ex: "Monitorar sinais vitais, manter jejum, administrar analgésico prescrito"</p>
+                    </div>
+                </div>
+            `;
+            
+            container.appendChild(soap);
+            soap.querySelector('input').focus();
+        }
+
+        // Adicionar SBAR
+        function adicionarSBAR() {
+            const agora = new Date();
+            const dataHora = agora.toLocaleString('pt-BR');
+            const hora = agora.getHours();
+            
+            // Definir cor baseada no turno
+            const corTurno = (hora >= 7 && hora <= 19) ? 'text-blue-600' : 'text-red-600';
+            const nomeTurno = (hora >= 7 && hora <= 19) ? 'Diurno' : 'Noturno';
+            
+            const container = document.getElementById('listaSBAR');
+            const sbar = document.createElement('div');
+            sbar.className = 'border rounded-lg p-4 bg-gray-50';
+            sbar.innerHTML = `
+                <div class="flex justify-between items-start mb-4">
+                    <div class="text-sm text-gray-600 flex-1">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                            <div><strong>Data/Hora:</strong> <span class="${corTurno}">${dataHora}</span></div>
+                            <div><strong>Turno:</strong> <span class="${corTurno}">${nomeTurno}</span></div>
+                            <div>
+                                <strong>Profissional:</strong> 
+                                <input type="text" class="ml-1 p-1 border rounded text-sm" placeholder="Nome do profissional" style="width: 150px;">
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-red-600 hover:text-red-800 no-print ml-2">🗑️</button>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs mr-2">S</span>
+                            Situação
+                        </label>
+                        <textarea class="w-full p-3 border rounded-lg h-20 ${corTurno}" placeholder="Descreva a situação atual do paciente..."></textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs mr-2">B</span>
+                            Background (Histórico)
+                        </label>
+                        <textarea class="w-full p-3 border rounded-lg h-20 ${corTurno}" placeholder="Histórico relevante e contexto..."></textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-xs mr-2">A</span>
+                            Assessment (Avaliação)
+                        </label>
+                        <textarea class="w-full p-3 border rounded-lg h-20 ${corTurno}" placeholder="Sua avaliação da situação..."></textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-xs mr-2">R</span>
+                            Recommendation (Recomendação)
+                        </label>
+                        <textarea class="w-full p-3 border rounded-lg h-20 ${corTurno}" placeholder="Suas recomendações e ações necessárias..."></textarea>
+                    </div>
+                </div>
+            `;
+            
+            container.appendChild(sbar);
+            sbar.querySelector('input').focus();
+        }
+
+        // Fechar modal ao clicar fora
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9799391bf65d64ba',t:'MTc1Njk0NDE5OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border: none; visibility: hidden;" src="./saved_resource.html"></iframe>
+
+</body></html>

@@ -1,0 +1,2 @@
+window['cmsg']['assets'] = window['cmsg']['assets'] || {};
+window['cmsg']['assets']["pt-BR"] = Object.assign(window['cmsg']['assets']["pt-BR"] || {}, {"41038":{"js":["b3e013f06a1ae09d.strings.js"],"css":[]},"45009":{"js":["c2ded1add6ff8b67.strings.js"],"css":[]},"77353":{"js":["eb635f9871000064.strings.js"],"css":[]},"83482":{"js":["d49f13dfee03771b.strings.js"],"css":[]},"86095":{"js":["48d0b5a1acbc0513.strings.js"],"css":[]}});
